@@ -1,0 +1,53 @@
+<section class="content">
+    <h1>Listado de Superhéroes</h1>
+
+    <div class="superhero-grid">
+        <% if (heroes && heroes.length > 0) { %>
+            <% heroes.forEach(hero => { %>
+                <div class="superhero-card">
+                    <div class="card-header">
+                        <h2><%= hero.nombreSuperHeroe %></h2>
+                        <span class="alias">(<%= hero.alias %>)</span>
+                    </div>
+                    
+                    <div class="card-body">
+                        <p><strong>Nombre Real:</strong> <%= hero.nombreReal %></p>
+                        <p><strong>Edad:</strong> <%= hero.edad %></p>
+                        <p><strong>Planeta:</strong> <%= hero.planetaOrigen %></p>
+                        <p><strong>Nivel de Poder:</strong> <%= hero.powerLevel %></p>
+
+                        <% if (hero.debilidad && typeof hero.debilidad === 'string' && hero.debilidad.trim().length > 0) { %>
+                            <p><strong>Debilidad:</strong> <%= hero.debilidad %></p>
+                        <% } %>
+
+                        <% if (hero.creador && typeof hero.creador === 'string' && hero.creador.trim().length > 0) { %>
+                            <p><strong>Creador:</strong> <%= hero.creador %></p>
+                        <% } %>
+
+                        <% if (hero.poderes && hero.poderes.length > 0) { %>
+                            <p><strong>Poderes:</strong> <%= hero.poderes.join(', ') %></p>
+                        <% } %>
+                        <% if (hero.aliados && hero.aliados.length > 0) { %>
+                            <p><strong>Aliados:</strong> <%= hero.aliados.join(', ') %></p>
+                        <% } %>
+                        <% if (hero.enemigos && hero.enemigos.length > 0) { %>
+                            <p><strong>Enemigos:</strong> <%= hero.enemigos.join(', ') %></p>
+                        <% } %>
+                    </div>
+
+                    <div class="card-footer">
+                        <a href="/superheroes/<%= hero._id || hero.id %>" class="btn-action btn-detail" title="Ver Detalle">Ver</a>
+                        
+                        <a href="/superheroes/<%= hero._id || hero.id %>/edit" class="btn-action btn-edit" title="Editar">Editar</a>
+
+                        <form action="/superheroes/<%= hero._id || hero.id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('¿Estás seguro de que quieres eliminar a <%= hero.nombreSuperHeroe %>?');">
+                            <button type="submit" class="btn-action btn-delete" title="Eliminar">Borrar</button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>No hay superhéroes para mostrar aún. ¡Agrega uno!</p>
+        <% } %>
+    </div>
+</section>

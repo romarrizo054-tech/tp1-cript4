@@ -1,0 +1,70 @@
+<section class="content">
+  <h1>Agregar Superhéroe</h1>
+
+  <% if (errors && errors.length) { %>
+    <div class="errors">
+      <ul>
+        <% errors.forEach(e => { %>
+          <li><%= e %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="/superheroes" method="post" class="form">
+    
+        <label>Nombre del Superhéroe
+      <input name="nombreSuperHeroe" value="<%= form.nombreSuperHeroe || '' %>" required>
+    </label>
+
+    <label>Alias (Usado para 'alias' original)
+      <input name="alias" value="<%= form.alias || '' %>" required>
+    </label>
+
+    <label>Universo
+      <input name="universe" value="<%= form.universe || '' %>">
+    </label>
+    
+    <label>PowerLevel (0-100)
+      <input name="powerLevel" type="number" min="0" max="100" value="<%= form.powerLevel || 50 %>">
+    </label>
+
+        <label>Nombre Real
+      <input name="nombreReal" value="<%= form.nombreReal || '' %>" required>
+    </label>
+
+    <label>Edad
+      <input name="edad" type="number" min="1" value="<%= form.edad || '' %>">
+    </label>
+
+    <label>Planeta de Origen
+      <input name="planetaOrigen" value="<%= form.planetaOrigen || 'Tierra' %>">
+    </label>
+
+    <label>Debilidad
+      <input name="debilidad" value="<%= form.debilidad || '' %>">
+    </label>
+    
+    <label>Creador
+      <input name="creador" value="<%= form.creador || '' %>">
+    </label>
+
+        <h3>Listas (Separar elementos con comas)</h3>
+    <label>Poderes
+      <input name="poderes" placeholder="Ej: volar, superfuerza, telequinesis" value="<%= form.poderes || '' %>">
+    </label>
+
+    <label>Aliados
+      <input name="aliados" placeholder="Ej: Capitán América, Iron Man" value="<%= form.aliados || '' %>">
+    </label>
+
+    <label>Enemigos
+      <input name="enemigos" placeholder="Ej: Magneto, Doctor Doom" value="<%= form.enemigos || '' %>">
+    </label>
+    
+    <div class="form-actions">
+      <button type="submit">Crear</button>
+      <a class="btn-link" href="/superheroes">Cancelar</a>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,71 @@
+
+<section class="content">
+  <h1>Editar Superhéroe</h1>
+
+  <% if (errors && errors.length) { %>
+    <div class="errors">
+      <ul>
+        <% errors.forEach(e => { %>
+          <li><%= e %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="/superheroes/<%= hero._id %>/update" method="post" class="form">
+    
+    <label>Nombre del Superhéroe
+      <input name="nombreSuperHeroe" value="<%= hero.nombreSuperHeroe %>" required>
+    </label>
+
+    <label>Alias
+      <input name="alias" value="<%= hero.alias %>" required>
+    </label>
+
+    <label>Nombre Real
+      <input name="nombreReal" value="<%= hero.nombreReal %>" required>
+    </label>
+
+    <label>Edad
+      <input name="edad" type="number" min="1" value="<%= hero.edad %>" required>
+    </label>
+
+    <label>Planeta de Origen
+      <input name="planetaOrigen" value="<%= hero.planetaOrigen %>">
+    </label>
+
+    <label>Universo
+      <input name="universe" value="<%= hero.universe %>">
+    </label>
+    
+    <label>PowerLevel (0-100)
+      <input name="powerLevel" type="number" min="0" max="100" value="<%= hero.powerLevel %>">
+    </label>
+
+    <label>Debilidad
+      <input name="debilidad" value="<%= hero.debilidad %>">
+    </label>
+    
+    <label>Creador
+      <input name="creador" value="<%= hero.creador %>">
+    </label>
+
+    <h3>Listas (Separar elementos con comas)</h3>
+    <label>Poderes
+      <input name="poderes" value="<%= hero.poderes ? hero.poderes.join(', ') : '' %>">
+    </label>
+
+    <label>Aliados
+      <input name="aliados" value="<%= hero.aliados ? hero.aliados.join(', ') : '' %>">
+    </label>
+
+    <label>Enemigos
+      <input name="enemigos" value="<%= hero.enemigos ? hero.enemigos.join(', ') : '' %>">
+    </label>
+    
+    <div class="form-actions">
+      <button type="submit" class="btn-edit">Actualizar</button>
+      <a class="btn-link" href="/superheroes">Cancelar</a>
+    </div>
+  </form>
+</section>

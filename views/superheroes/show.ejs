@@ -1,0 +1,76 @@
+<section class="content">
+    <div class="detail-container">
+        <div class="detail-header">
+            <h1><%= hero.nombreSuperHeroe %></h1>
+            <h3 class="alias">Alias: <%= hero.alias %></h3>
+        </div>
+
+        <div class="detail-body">
+            <div class="info-group">
+                <p><strong>Nombre Real:</strong> <%= hero.nombreReal %></p>
+                <p><strong>Edad:</strong> <%= hero.edad %></p>
+                <p><strong>Planeta de Origen:</strong> <%= hero.planetaOrigen %></p>
+                <p><strong>Universo:</strong> <%= hero.universe %></p>
+                <p><strong>Nivel de Poder:</strong> <%= hero.powerLevel %></p>
+            </div>
+
+            <div class="info-group">
+                <% if (hero.debilidad) { %>
+                    <p><strong>Debilidad:</strong> <span class="text-danger"><%= hero.debilidad %></span></p>
+                <% } %>
+                
+                <% if (hero.creador) { %>
+                    <p><strong>Creador:</strong> <%= hero.creador %></p>
+                <% } %>
+            </div>
+
+            <hr>
+
+            <div class="lists-container">
+                <div class="list-item">
+                    <h4>Poderes</h4>
+                    <% if (hero.poderes && hero.poderes.length > 0) { %>
+                        <ul>
+                            <% hero.poderes.forEach(poder => { %>
+                                <li><%= poder %></li>
+                            <% }) %>
+                        </ul>
+                    <% } else { %>
+                        <p>No tiene poderes registrados.</p>
+                    <% } %>
+                </div>
+
+                <div class="list-item">
+                    <h4>Aliados</h4>
+                    <% if (hero.aliados && hero.aliados.length > 0) { %>
+                        <ul>
+                            <% hero.aliados.forEach(aliado => { %>
+                                <li><%= aliado %></li>
+                            <% }) %>
+                        </ul>
+                    <% } else { %>
+                        <p>No tiene aliados registrados.</p>
+                    <% } %>
+                </div>
+
+                <div class="list-item">
+                    <h4>Enemigos</h4>
+                    <% if (hero.enemigos && hero.enemigos.length > 0) { %>
+                        <ul>
+                            <% hero.enemigos.forEach(enemigo => { %>
+                                <li><%= enemigo %></li>
+                            <% }) %>
+                        </ul>
+                    <% } else { %>
+                        <p>No tiene enemigos registrados.</p>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-footer">
+            <a href="/superheroes" class="btn-action btn-detail">Volver al Listado</a>
+            <a href="/superheroes/<%= hero._id || hero.id %>/edit" class="btn-action btn-edit">Editar</a>
+        </div>
+    </div>
+</section>
